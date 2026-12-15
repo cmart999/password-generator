@@ -1,6 +1,7 @@
 const passwordField = document.getElementById("password");
 const generateButton = document.getElementById("generate-btn");
 const copyButton = document.getElementById("copy-btn");
+const lengthInput = document.getElementById("length");
 
 generateButton.addEventListener("click", generatePassword);
 copyButton.addEventListener("click", copyPassword);
@@ -11,7 +12,8 @@ function generatePassword() {
 
         let password = "";
 
-        for (let i = 0; i < 12; i++) {
+        const passwordLength = Number(lengthInput.value); 
+        for (let i = 0; i < passwordLength; i++) {
             const randomIndex = Math.floor(
                 Math.random() * characters.length
             );
