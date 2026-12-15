@@ -1,7 +1,9 @@
 const passwordField = document.getElementById("password");
 const generateButton = document.getElementById("generate-btn");
+const copyButton = document.getElementById("copy-btn");
 
 generateButton.addEventListener("click", generatePassword);
+copyButton.addEventListener("click", copyPassword);
 
 function generatePassword() {
     const characters =
@@ -19,4 +21,10 @@ function generatePassword() {
 
         passwordField.value = password;
         
+    }
+
+function copyPassword() {
+    navigator.clipboard.writeText(passwordField.value);
+
+    alert("Password copied!");
 }
