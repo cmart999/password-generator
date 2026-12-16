@@ -82,3 +82,15 @@ h1 {
     display: block;
     margin-bottom: 8px;
 }
+
+.weak {
+    color: red;
+}
+
+.medium {
+    color: orange;
+}
+
+.strong {
+    color: limegreen;
+}

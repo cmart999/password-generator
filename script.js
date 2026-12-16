@@ -46,12 +46,15 @@ function generatePassword() {
 
         if (passwordLength < 8) {
             strengthText.textContent = "Strength: Weak";
+            strengthText.className = "weak"
         }
         else if (passwordLength < 12) {
             strengthText.textContent = "Strength: Medium";
+            strengthText.className = "medium";
         }
         else {
             strengthText.textContent ="Strength: Strong";
+            strengthText.className = "strong";
         }
         
     }
