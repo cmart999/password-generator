@@ -7,6 +7,7 @@ const uppercaseCheckbox = document.getElementById("uppercase");
 const lowercaseCheckbox = document.getElementById("lowercase");
 const numbersCheckbox = document.getElementById("numbers");
 const symbolsCheckbox = document.getElementById("symbols");
+const strengthText = document.getElementById("strength");
 
 generateButton.addEventListener("click", generatePassword);
 copyButton.addEventListener("click", copyPassword);
@@ -42,6 +43,16 @@ function generatePassword() {
         }
 
         passwordField.value = password;
+
+        if (passwordLength < 8) {
+            strengthText.textContent = "Strength: Weak";
+        }
+        else if (passwordLength < 12) {
+            strengthText.textContent = "Strength: Medium";
+        }
+        else {
+            strengthText.textContent ="Strength: Strong";
+        }
         
     }
 
