@@ -34,6 +34,11 @@ function generatePassword() {
         let password = "";
 
         const passwordLength = Number(lengthInput.value); 
+        if (!Number.isInteger(passwordLength) || passwordLength < 4 ||
+        passwordLength > 50) {
+            alert("Please enter a password length between 4 and 50.");
+            return;
+        }
         for (let i = 0; i < passwordLength; i++) {
             const randomIndex = Math.floor(
                 Math.random() * characters.length
