@@ -72,3 +72,13 @@ h1 {
 
     margin-bottom: 15px;
 }
+
+.options {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.options label {
+    display block;
+    margin-bottom: 8px;
+}
