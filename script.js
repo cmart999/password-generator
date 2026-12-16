@@ -59,8 +59,21 @@ function generatePassword() {
         
     }
 
-function copyPassword() {
-    navigator.clipboard.writeText(passwordField.value);
+async function copyPassword() {
+    if (passwordField.value === "") {
+        alert("Generate a password first!");
+        return;
+    }
 
-    alert("Password copied!");
+    try {
+        await navigator.clipboard.writeText(passwordField.value);
+
+        copyButton.textContent = "Copied!";
+
+        setTimeout(() => {
+            copyButton.textContent = "Copy Password";
+        }, 2000);
+    }  catch (error) {
+        alert("Unable to copy password");
+    }
 }
