@@ -3,12 +3,24 @@ const generateButton = document.getElementById("generate-btn");
 const copyButton = document.getElementById("copy-btn");
 const lengthInput = document.getElementById("length");
 
+const uppercaseCheckbox = document.getElementById("uppercase");
+const lowercaseCheckbox = document.getElementById("lowercase");
+
 generateButton.addEventListener("click", generatePassword);
 copyButton.addEventListener("click", copyPassword);
 
 function generatePassword() {
-    const characters =
-        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        let characters = "";
+        if (uppercaseCheckbox.checked) {
+            characters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        }
+        if (lowercaseCheckbox.checked) {
+            characters += "abcdefghijklmnopqrstuvwxyz";
+        }
+        if (characters === "") {
+            alert("Please select at least one option.");
+            return;
+        }
 
         let password = "";
 
