@@ -40,9 +40,7 @@ function generatePassword() {
             return;
         }
         for (let i = 0; i < passwordLength; i++) {
-            const randomIndex = Math.floor(
-                Math.random() * characters.length
-            );
+            const randomIndex = getSecureRandomIndex(characters.length);
 
             password += characters[randomIndex];
         }
@@ -81,4 +79,19 @@ async function copyPassword() {
     }  catch (error) {
         alert("Unable to copy password");
     }
+}
+
+function getSecureRandomIndex(max) {
+    const randomValues = new Uint32Array(1);
+    const range = 4294967296;
+    const limit = Math.floor(range / max) * max;
+
+    let randomNumber;
+
+    do {
+        crypto.getRandomValues(randomValues);
+        randomNumber = randomValues[0];
+    } while (randomNumber >= limit);
+
+    return randomNumber % max;
 }
