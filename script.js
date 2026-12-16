@@ -6,6 +6,7 @@ const lengthInput = document.getElementById("length");
 const uppercaseCheckbox = document.getElementById("uppercase");
 const lowercaseCheckbox = document.getElementById("lowercase");
 const numbersCheckbox = document.getElementById("numbers");
+const symbolsCheckbox = document.getElementById("symbols");
 
 generateButton.addEventListener("click", generatePassword);
 copyButton.addEventListener("click", copyPassword);
@@ -20,6 +21,9 @@ function generatePassword() {
         }
         if (numbersCheckbox.checked) {
             characters += "0123456789";
+        }
+        if (symbolsCheckbox.checked) {
+            characters += "!@#$%^&*()_-=+<>?";
         }
         if (characters === "") {
             alert("Please select at least one option.");
