@@ -13,10 +13,14 @@ body {
 .container {
     background-color: #2d2d2d;
     padding: 30px;
-    border-radius: 10px;
+    border-radius: 12px;
 
     text-align: center;
-    width: 350px;
+    width: 90%;
+    max-width: 400px;
+    box-sizing: border-box;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
 h1 {
@@ -93,4 +97,27 @@ h1 {
 
 .strong {
     color: limegreen;
+}
+
+#generate-btn,
+#copy-btn {
+    width: 100%;
+    transition: background-color 0.3s ease, 
+                transform 0.2s ease;
+}
+
+#generate-btn:hover,
+#copy-btn:hover {
+    transform: translateY(-2px);
+}
+
+#generate-btn:active,
+#copy-btn:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #64b5f6;
+    outline-offset: 3px;
 }
