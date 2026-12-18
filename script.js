@@ -71,17 +71,19 @@ function generatePassword() {
 
         passwordField.value = password;
 
-        if (passwordLength < 8) {
-            strengthText.textContent = "Strength: Weak";
-            strengthText.className = "weak"
+        const categoryCount = selectedGroups.length;
+
+        if (passwordLength >= 12 && categoryCount >= 3) {
+            strengthText.textContent = "Strength: Strong";
+            strengthText.className = "strong";
         }
-        else if (passwordLength < 12) {
+        else if (passwordLength >= 8 && categoryCount >= 2) {
             strengthText.textContent = "Strength: Medium";
             strengthText.className = "medium";
         }
         else {
-            strengthText.textContent ="Strength: Strong";
-            strengthText.className = "strong";
+            strengthText.textContent = "Strength: Weak";
+            strengthText.className = "weak";
         }
         
     }
