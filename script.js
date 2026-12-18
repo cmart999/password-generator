@@ -10,6 +10,12 @@ const symbolsCheckbox = document.getElementById("symbols");
 const strengthText = document.getElementById("strength");
 
 generateButton.addEventListener("click", generatePassword);
+lengthInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        generatePassword();
+    }
+});
 copyButton.addEventListener("click", copyPassword);
 
 function generatePassword() {
