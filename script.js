@@ -14,17 +14,26 @@ copyButton.addEventListener("click", copyPassword);
 
 function generatePassword() {
         let characters = "";
+        const selectedGroups = [];
         if (uppercaseCheckbox.checked) {
-            characters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            characters += uppercase;
+            selectedGroups.push(uppercase);
         }
         if (lowercaseCheckbox.checked) {
-            characters += "abcdefghijklmnopqrstuvwxyz";
+            const lowercase = "abcdefghijklmnopqrstuvwxyz";
+            characters += lowercase;
+            selectedGroups.push(lowercase);
         }
         if (numbersCheckbox.checked) {
-            characters += "0123456789";
+            const numbers = "0123456789";
+            characters += numbers;
+            selectedGroups.push(numbers);
         }
         if (symbolsCheckbox.checked) {
-            characters += "!@#$%^&*()_-=+<>?";
+            const symbols = "!@#$%^&*()_-=+<>?";
+            characters += symbols;
+            selectedGroups.push(symbols);
         }
         if (characters === "") {
             alert("Please select at least one option.");
@@ -39,11 +48,26 @@ function generatePassword() {
             alert("Please enter a password length between 4 and 50.");
             return;
         }
-        for (let i = 0; i < passwordLength; i++) {
-            const randomIndex = getSecureRandomIndex(characters.length);
+        let passwordCharacters = []
 
-            password += characters[randomIndex];
+        for (const group of selectedGroups) {
+            const randomIndex = getSecureRandomIndex(group.length);
+            passwordCharacters.push(group[randomIndex]);
         }
+
+        while (passwordCharacters.length < passwordLength) {
+            const randomIndex = getSecureRandomIndex(characters.length);
+            passwordCharacters.push(characters[randomIndex]);
+        }
+
+        for (let i = passwordCharacters.length - 1; i > 0; i--) {
+            const randomIndex = getSecureRandomIndex(i + 1);
+
+            [passwordCharacters[i], passwordCharacters[randomIndex]] =
+                [passwordCharacters[randomIndex], passwordCharacters[i]];
+        }
+
+        password = passwordCharacters.join("");
 
         passwordField.value = password;
 
